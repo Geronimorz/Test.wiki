@@ -15,4 +15,7 @@ The file is organized into six main blocks:
 > ├── Monte Carlo Parameters
 > ├── Map Parameters
 > └── Plotting Parameters
+Each block is described below.
+
+## 1. Inversion Settings
 

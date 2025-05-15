@@ -29,7 +29,7 @@ Contains internal representations of the inputs used for inversion:
 
 ### `figures/`
 
-📌 Only used to visualize figures directly in Julia for quick inspection and diagnostics. For publication-quality figures, it is recommended to export the results and use GMT (Generic Mapping Tools).
+⚠️ Only used to visualize figures directly in Julia for quick inspection and diagnostics. For publication-quality figures, it is recommended to export the results and use GMT (Generic Mapping Tools).
 
 | Folder              | Description                                                          |
 |---------------------|----------------------------------------------------------------------|

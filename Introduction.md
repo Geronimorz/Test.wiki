@@ -1,5 +1,5 @@
 # Overview
-QtomoMCMC is a Julia-based inversion tool developed for **3D body-wave attenuation tomography** using a transdimensional Markov chain Monte Carlo (MCMC) method within a Bayesian framework.
+QtomoMCMC is a Julia-based inversion tool developed for **3D body-wave attenuation tomography**, supporting two inversion modes: **relative t*** and **absolute t***. It uses a transdimensional Markov Chain Monte Carlo (MCMC) method within a Bayesian framework.
 
 Unlike traditional linearized tomography, QtomoMCMC provides robust uncertainty estimates and adaptive model complexity, making it a powerful tool for exploring non-unique geophysical problems. Below are key motivations for adopting this MCMC-based approach:
 

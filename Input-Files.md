@@ -67,7 +67,107 @@ These parameters control the spatial parameterization of the model using Voronoi
 | `max_sig`       | Maximum allowable uncertainty on t* ⚠️ (currently unused. Refer to perturbation of errors in Byrnes and Bezada, 2020                     |
 | `interp_style`  | Interpolation method for mapping Voronoi to output grid: `1` = nearest neighbor, `2` = inverse distance weighting. |
 | `enforce_discon`| Set to 0. ⚠️ experimental feature: If nonzero, applies a pre-defined discontinuity in the model |
-| `prior`         | Prior distribution type: ⚠️ `1` = uniform (usually for absolute t*), `2` = normal (usually for relative t*), `3` = exponential (not recommended)   |
+| `prior`         | Prior distribution type: `1` = uniform (usually for absolute t*), `2` = normal (usually for relative t*), `3` = exponential (not recommended)   |
+
+## 4. Monte Carlo Parameters
+
+These parameters control how the transdimensional MCMC sampling is run, saved, and monitored during inversion.
+
+| Parameter      | Description                                                                 |
+|----------------|-----------------------------------------------------------------------------|
+| `n_chains`     | Number of MCMC chains launched per script (can be parallelized).           |
+| `n_iter`       | Total number of iterations per chain.                                       |
+| `burn_in`      | Number of initial iterations to discard before saving models.               |
+| `keep_each`    | Save interval (e.g., `10` = save every 10 iterations after burn-in).        |
+| `print_each`   | Console print interval. Useful for tracking progress in real time.          |
+| `save_percent` | Checkpointing frequency, as a percentage of total iterations.               |
+
+## 5. Map Parameters
+
+These parameters define the spatial domain and gridding for inversion and visualization.
+
+| Parameter            | Description                                                                 |
+|----------------------|-----------------------------------------------------------------------------|
+| `max_depth`          | Maximum depth of the inversion domain (in km). |
+| `min_depth`          | Minimum depth (in km). Usually `0` for surface.                            |
+| `buffer_cart`        | Horizontal buffer (in km) when using **Cartesian** coordinates. Adds margin beyond the station extent. |
+| `buffer_sph`         | Horizontal buffer (in degree) when using **Spherical** coordinates. Adds margin beyond the station extent. |
+| `ZnodeSpacing`       | Vertical grid spacing (in km) used for interpolation and visualization in both coordinates. Not used in inversion.     |
+| `XYnodeSpacing`      | Horizontal grid spacing (in km) used for interpolation and visualization in **Cartesian** coordinates. Not used in inversion.     |
+| `latlonnodeSpacing`  | Lat/Lon grid spacing (in degrees) used for interpolation and visualization in **Spherical** coordinates. Not used in inversion.     |
+
+## 6. Plot Cross Section Parameters
+
+These parameters control the **visualization of inverted models**. 
+
+The options `cmax`, `xyMap`, `z0`, `xzMap`, and `y0` are used to plot cross sections directly in Julia for quick inspection and diagnostics. For publication-quality figures, it is recommended to export the results and use **GMT (Generic Mapping Tools)**.
+
+| Parameter        | Description                                                                 |
+|------------------|-----------------------------------------------------------------------------|
+| `average_style`  | Method for averaging models across chains:                                  |
+|                  | &nbsp;&nbsp;&nbsp;&nbsp;`1` = Arithmetic mean                                |
+|                  | &nbsp;&nbsp;&nbsp;&nbsp;`2` = Bayesian Model Averaging (BMA) **(recommended)** |
+|                  | &nbsp;&nbsp;&nbsp;&nbsp;`3` = Inverse variance weighting                     |
+|                  | &nbsp;&nbsp;&nbsp;&nbsp;`4` = Likelihood weighting                           |
+| `cmax`           | Maximum value for 1000/Q colorbar. Controls color scale for all figures.     |
+| `xyMap`          | If `true`, plot x-y (horizontal) slices at specified `z0` depths.            |
+| `z0`             | Depth values (in km) for horizontal slices. Example:                         |
+|                  | &nbsp;&nbsp;&nbsp;&nbsp;- 50                                                 |
+|                  | &nbsp;&nbsp;&nbsp;&nbsp;- 100                                                |
+|                  | &nbsp;&nbsp;&nbsp;&nbsp;- 300                                                |
+|                  | &nbsp;&nbsp;&nbsp;&nbsp;- 500                                                |
+| `xzMap`          | If `true`, plot x-z (vertical) slices at specified `y0` locations.           |
+| `y0`             | Horizontal coordinates (in km) for vertical slices. Example:                 |
+|                  | &nbsp;&nbsp;&nbsp;&nbsp;- -20                                                |
 
 
+## /Data
+
+This directory contains all input data files required to run the inversion.
+
+
+### PREM_1s.csv
+Use this file as provided in the example folder. It contains the reference attenuation values from the PREM model and is required **only if** `add_litho = true` (to apply a low-attenuation lithosphere prior).
+
+### `stations.dat`
+
+A plain text file listing all seismic stations used in the inversion.
+
+**Format:**
+
+> `StationName    Latitude    Longitude    Elevation`
+
+- **Elevation** is in **meters** (positive above sea level; negative for ocean-bottom stations).
+
+### `vel_file`
+
+The three types of velocity files are provided in the example folder
+
+⚠️ Can modify `function load_vel_type1-3` in `./scripts/load.jl` to adapt to customized input velocity model
+
+### `tstar_file`
+
+In the current configuration, in the **Spherical** Coordinates
+
+**Format:**
+
+> `eventID    StationName    Latitude    Longitude    Depth    t*    error    misfit    AverageAttenuation`
+
+
+in the **Cartesian** Coordinates
+
+**Format:**
+
+> `StationName    Latitude    Longitude    Depth    t*    error    misfit    AverageAttenuation`
+
+- **Depth** is in **kilometers** (positive beneath sea level).
+- **t*** is the measured attenuation parameter for each raypath.
+- **error** is the uncertainty of the measured t*.
+- **AverageAttenuation** is calculated using `(1000 x t*) / t`, where `t` is the travel time of the raypath.
+
+### rayp_file
+
+The ray path  files in Cartesian and Spherical coordinates are provided in the example folder
+
+⚠️ Can modify  `prepare_data.jl` to adapt to customized input ray path files
 

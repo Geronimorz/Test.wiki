@@ -20,7 +20,7 @@
 * Use ```julia``` for Julia code
 ## b. Manual Setup
 ### List of Julia packages to install
-> ```bash
+> ```Julia
 > using Pkg
 > Pkg.add([
 >     "CSV",

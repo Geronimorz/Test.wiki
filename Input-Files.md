@@ -1,4 +1,4 @@
-## TongaLau_Spherical.yml
+# TongaLau_Spherical.yml
 
 The inversion is controlled by a single YAML configuration file, typically named ```TongaLau_Spherical.yml```. This file defines all key parameters related to the **model setup**, **data paths**, **inversion priors**, and **MCMC sampling strategy** in a human-readable format.
 
@@ -121,15 +121,15 @@ The options `cmax`, `xyMap`, `z0`, `xzMap`, and `y0` are used to plot cross sect
 |                  | &nbsp;&nbsp;&nbsp;&nbsp;- -20                                                |
 
 
-## /Data
+# /Data
 
 This directory contains all input data files required to run the inversion.
 
 
-### PREM_1s.csv
+### 1. `PREM_1s.csv`
 Use this file as provided in the example folder. It contains the reference attenuation values from the PREM model and is required **only if** `add_litho = true` (to apply a low-attenuation lithosphere prior).
 
-### `stations.dat`
+### 2. `stations.dat`
 
 A plain text file listing all seismic stations used in the inversion.
 
@@ -139,13 +139,13 @@ A plain text file listing all seismic stations used in the inversion.
 
 - **Elevation** is in **meters** (positive above sea level; negative for ocean-bottom stations).
 
-### `vel_file`
+### 3. `vel_file`
 
 The three types of velocity files are provided in the example folder
 
 ⚠️ Can modify `function load_vel_type1-3` in `./scripts/load.jl` to adapt to customized input velocity model
 
-### `tstar_file`
+### 4. `tstar_file`
 
 In the current configuration, in the **Spherical** Coordinates
 
@@ -165,7 +165,7 @@ in the **Cartesian** Coordinates
 - **error** is the uncertainty of the measured t*.
 - **AverageAttenuation** is calculated using `(1000 x t*) / t`, where `t` is the travel time of the raypath.
 
-### rayp_file
+### 5. `rayp_file`
 
 The ray path  files in Cartesian and Spherical coordinates are provided in the example folder
 

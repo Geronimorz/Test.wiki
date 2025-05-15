@@ -1,9 +1,10 @@
 # Welcome to the Test wiki!
 - ### [Introduction](https://github.com/Geronimorz/Test/wiki/Introduction)
-- ### Installation & Setup
+- ### Installation and Setup
 - ### Input Files
+- ### Output Files
 - ### Running the Code
-- ### Example
+- ### Tips and Troubleshooting
 
 # Reference
 In submission
